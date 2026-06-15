@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.DS_Store
+tsconfig.tsbuildinfo
+.server-dist/
+
+# Env files — only the example is tracked
+.env
+env/.env.development
+env/.env.production
+env/.env.local
+*.env.local

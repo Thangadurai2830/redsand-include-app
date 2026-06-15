@@ -1,0 +1,62 @@
+pipeline {
+    agent any
+
+    options {
+        timeout(time: 30, unit: 'MINUTES')
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+                script {
+                    env.IMAGE_TAG = sh(
+                        script: "git rev-parse --short HEAD",
+                        returnStdout: true
+                    ).trim()
+                    echo "Image tag: ${env.IMAGE_TAG}"
+                }
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                dir('Redsand-backend') {
+                    sh 'PUPPETEER_SKIP_DOWNLOAD=1 npm ci --legacy-peer-deps'
+                }
+            }
+        }
+
+        stage('Lint') {
+            steps {
+                dir('Redsand-backend') {
+                    sh 'npm run lint'
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                dir('Redsand-backend') {
+                    sh 'npm test -- --passWithNoTests --forceExit'
+                }
+            }
+        }
+
+    }
+
+    post {
+        always {
+            cleanWs()
+        }
+        success {
+            echo "Build ${env.IMAGE_TAG} passed all checks."
+        }
+        failure {
+            echo "Pipeline failed. Check logs above."
+        }
+    }
+}

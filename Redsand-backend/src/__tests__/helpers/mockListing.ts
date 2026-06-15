@@ -1,0 +1,51 @@
+export const mockListing = {
+  id: "listing-123",
+  ownerId: "owner-123",
+  purpose: "RENT",
+  type: "APARTMENT",
+  listingType: "DIRECT_RESALE",
+  bhk: 2,
+  area: 1200,
+  rent: 25000,
+  price: null,
+  furnishing: "SEMI_FURNISHED",
+  description: "Beautiful 2BHK apartment in prime location",
+  amenities: ["Parking", "Gym", "Swimming Pool"],
+  address: "123 Main Street",
+  city: "Mumbai",
+  locality: "Andheri",
+  lat: 19.0760,
+  lng: 72.8777,
+  status: "ACTIVE",
+  viewCount: 150,
+  reraId: "RERA123456",
+  isBoosted: false,
+  boostExpiresAt: null,
+  createdAt: "2024-01-01T00:00:00.000Z",
+  updatedAt: "2024-01-01T00:00:00.000Z",
+  media: [
+    {
+      id: "media-1",
+      filePath: "/uploads/listings/listing-123/image1.jpg",
+      type: "IMAGE",
+      order: 1,
+    },
+    {
+      id: "media-2",
+      filePath: "/uploads/listings/listing-123/image2.jpg",
+      type: "IMAGE",
+      order: 2,
+    },
+  ],
+};
+
+export const mockListings = [
+  mockListing,
+  {
+    ...mockListing,
+    id: "listing-456",
+    rent: 30000,
+    bhk: 3,
+    description: "Spacious 3BHK apartment with modern amenities",
+  },
+];

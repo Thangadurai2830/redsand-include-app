@@ -1,0 +1,150 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redsand-app
+  namespace: redsand
+  labels:
+    app.kubernetes.io/name: redsand-app
+    app.kubernetes.io/part-of: redsand-platform
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: redsand-app
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: redsand-app
+    spec:
+      serviceAccountName: redsand-app
+      terminationGracePeriodSeconds: 60
+      initContainers:
+        # Wait for all dependencies before starting the app
+        - name: wait-for-postgres
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z postgres 5432; do echo "waiting for postgres…"; sleep 3; done
+        - name: wait-for-redis
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z redis 6379; do echo "waiting for redis…"; sleep 3; done
+        - name: wait-for-elasticsearch
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z elasticsearch 9200; do echo "waiting for elasticsearch…"; sleep 5; done
+      containers:
+        - name: app
+          image: redsand-app:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+              name: http
+          envFrom:
+            - configMapRef:
+                name: redsand-config
+            - secretRef:
+                name: redsand-secret
+          # Override connection strings that need secret interpolation
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redsand-secret
+                  key: POSTGRES_PASSWORD
+            - name: DATABASE_URL
+              value: "postgresql://postgres:$(POSTGRES_PASSWORD)@postgres:5432/redsand?schema=public"
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "2000m"
+              memory: "2Gi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            runAsNonRoot: true
+            runAsUser: 1001
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: redsand-app
+  namespace: redsand
+  labels:
+    app.kubernetes.io/name: redsand-app
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redsand-app
+  namespace: redsand
+  labels:
+    app.kubernetes.io/name: redsand-app
+    app.kubernetes.io/part-of: redsand-platform
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 3000
+      name: http
+  selector:
+    app: redsand-app
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: redsand-app
+  namespace: redsand
+  labels:
+    app.kubernetes.io/name: redsand-app
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: redsand-app
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80

@@ -1,0 +1,11 @@
+export const initSocketServer = jest.fn();
+export const getIO = jest.fn().mockReturnValue({ to: jest.fn().mockReturnValue({ emit: jest.fn() }) });
+export const emitNotification = jest.fn();
+export const emitSiteVisitUpdate = jest.fn();
+export const emitOwnerNewLead = jest.fn();
+export const emitOwnerAnalyticsRefresh = jest.fn();
+export const emitListingViewCount = jest.fn();
+export const emitSellerListingUpdate = jest.fn();
+export const emitSellerNewLead = jest.fn();
+export const emitCounterOfferToBuyer = jest.fn();
+export const emitReviewToOwner = jest.fn();

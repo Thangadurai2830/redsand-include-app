@@ -1,0 +1,105 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: redsand
+
+resources:
+  - ../../base
+
+commonLabels:
+  environment: prod
+
+patches:
+  # Production: 3 app replicas
+  - patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 3
+    target:
+      kind: Deployment
+      name: redsand-app
+
+  # Production app resources
+  - patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/cpu
+        value: "500m"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: "1Gi"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/cpu
+        value: "4000m"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/memory
+        value: "4Gi"
+    target:
+      kind: Deployment
+      name: redsand-app
+
+  # Production: bump HPA max replicas
+  - patch: |-
+      - op: replace
+        path: /spec/minReplicas
+        value: 3
+      - op: replace
+        path: /spec/maxReplicas
+        value: 20
+    target:
+      kind: HorizontalPodAutoscaler
+      name: redsand-app
+
+  # Larger Elasticsearch heap in prod
+  - patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/env/2/value
+        value: "-Xms1g -Xmx1g"
+    target:
+      kind: StatefulSet
+      name: elasticsearch
+
+  # Prod Elasticsearch storage
+  - patch: |-
+      - op: replace
+        path: /spec/volumeClaimTemplates/0/spec/resources/requests/storage
+        value: 100Gi
+    target:
+      kind: StatefulSet
+      name: elasticsearch
+
+  # Prod PostgreSQL storage
+  - patch: |-
+      - op: replace
+        path: /spec/volumeClaimTemplates/0/spec/resources/requests/storage
+        value: 50Gi
+    target:
+      kind: StatefulSet
+      name: postgres
+
+  # Use prod ingress host + TLS
+  - patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: api.redsand.com
+      - op: add
+        path: /spec/tls
+        value:
+          - hosts:
+              - api.redsand.com
+            secretName: redsand-tls
+    target:
+      kind: Ingress
+      name: redsand-ingress
+
+  # Prod ConfigMap overrides
+  - patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: redsand-config
+      data:
+        NODE_ENV: "production"
+        NEXT_PUBLIC_APP_URL: "https://api.redsand.com"
+    target:
+      kind: ConfigMap
+      name: redsand-config

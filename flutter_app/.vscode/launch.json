@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "flutter_app",
+            "request": "launch",
+            "type": "dart",
+            "toolArgs": ["--dart-define-from-file", "${workspaceFolder}/.env"]
+        },
+        {
+            "name": "flutter_app (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile",
+            "toolArgs": ["--dart-define-from-file", "${workspaceFolder}/.env.production"]
+        },
+        {
+            "name": "flutter_app (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release",
+            "toolArgs": ["--dart-define-from-file", "${workspaceFolder}/.env.production"]
+        }
+    ]
+}

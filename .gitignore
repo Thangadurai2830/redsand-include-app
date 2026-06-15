@@ -1,0 +1,18 @@
+# Backend
+Redsand-backend/node_modules/
+Redsand-backend/.env
+Redsand-backend/.env.local
+Redsand-backend/.env*.local
+Redsand-backend/tsconfig.tsbuildinfo
+
+# Flutter
+flutter_app/build/
+flutter_app/.dart_tool/
+flutter_app/.flutter-plugins
+flutter_app/.flutter-plugins-dependencies
+
+# macOS
+.DS_Store
+
+# Claude
+.claude/

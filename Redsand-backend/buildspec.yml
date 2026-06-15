@@ -1,0 +1,60 @@
+version: 0.2
+
+env:
+  variables:
+    AWS_DEFAULT_REGION: ap-south-1
+    AWS_ACCOUNT_ID: 579976739881
+    IMAGE_REPO_NAME: redsand-app
+
+  parameter-store:
+    POSTGRES_PASSWORD: /redsand/prod/POSTGRES_PASSWORD
+    POSTGRES_DB: /redsand/prod/POSTGRES_DB
+    REDIS_PASSWORD: /redsand/prod/REDIS_PASSWORD
+    DATABASE_URL: /redsand/prod/DATABASE_URL
+    REDIS_URL: /redsand/prod/REDIS_URL
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+
+      - IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c1-8)
+
+      - ECR_IMAGE=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$IMAGE_REPO_NAME
+
+      - echo IMAGE_TAG=$IMAGE_TAG
+      - echo ECR_IMAGE=$ECR_IMAGE
+
+  build:
+    commands:
+      - echo Building Docker image...
+
+      - docker build --target runner -f docker/Dockerfile -t $IMAGE_REPO_NAME:$IMAGE_TAG -t $IMAGE_REPO_NAME:latest .
+
+      - docker tag $IMAGE_REPO_NAME:$IMAGE_TAG $ECR_IMAGE:$IMAGE_TAG
+
+      - docker tag $IMAGE_REPO_NAME:latest $ECR_IMAGE:latest
+
+  post_build:
+    commands:
+      - echo Pushing Docker images to ECR...
+
+      - docker push $ECR_IMAGE:$IMAGE_TAG
+
+      - docker push $ECR_IMAGE:latest
+
+      - echo Writing image definitions file...
+
+      - printf '[{"name":"redsand-app","imageUri":"%s"}]' "$ECR_IMAGE:$IMAGE_TAG" > imagedefinitions.json
+
+      - cat imagedefinitions.json
+
+artifacts:
+  files:
+    - imagedefinitions.json
+
+cache:
+  paths:
+    - /root/.npm/**/*

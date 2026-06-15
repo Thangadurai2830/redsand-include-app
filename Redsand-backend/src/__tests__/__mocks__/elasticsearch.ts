@@ -1,0 +1,10 @@
+export const indexListing = jest.fn().mockResolvedValue(undefined);
+export const updateListingInIndex = jest.fn().mockResolvedValue(undefined);
+export const deleteListingFromIndex = jest.fn().mockResolvedValue(undefined);
+export const searchListings = jest.fn().mockResolvedValue({ hits: { hits: [], total: { value: 0 } } });
+export const suggestLocalities = jest.fn().mockResolvedValue([]);
+export const mapSearch = jest.fn().mockResolvedValue([]);
+export const ensureListingsIndex = jest.fn().mockResolvedValue(undefined);
+export const getEsClient = jest.fn().mockReturnValue({});
+export const esClient = {};
+export const LISTINGS_INDEX = "redsand_listings";

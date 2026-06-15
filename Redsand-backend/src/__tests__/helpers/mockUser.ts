@@ -1,0 +1,16 @@
+export const mockUser = {
+  id: "user-123",
+  name: "Test User",
+  email: "test@example.com",
+  phone: "+911234567890",
+  role: "USER",
+  plan: "FREE",
+  authProvider: "PASSWORD",
+  kycStatus: "NONE",
+  isVerified: false,
+  isActive: true,
+  avatar: null,
+  preferences: {},
+  createdAt: new Date("2024-01-01T00:00:00.000Z"),
+  updatedAt: new Date("2024-01-01T00:00:00.000Z"),
+};
