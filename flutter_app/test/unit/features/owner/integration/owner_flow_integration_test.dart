@@ -38,6 +38,8 @@ import 'package:flutter_app/features/owner/domain/usecases/get_owner_profile.dar
 import 'package:flutter_app/features/owner/domain/usecases/update_owner_listing.dart';
 import 'package:flutter_app/features/owner/domain/usecases/update_owner_listing_status.dart';
 import 'package:flutter_app/features/owner/domain/usecases/update_owner_profile.dart';
+import 'package:flutter_app/features/owner/domain/usecases/upload_owner_listing_media.dart';
+import 'package:flutter_app/features/owner/domain/usecases/delete_owner_listing_media.dart';
 import 'package:flutter_app/features/owner/presentation/bloc/owner_dashboard_bloc.dart';
 
 // Add listing
@@ -87,7 +89,6 @@ const _kListing = OwnerListingEntity(
   bedrooms: 2,
   areaSqft: 1100,
   interestedBuyersCount: 3,
-  isBoosted: false,
   status: OwnerListingStatus.approved,
 );
 
@@ -101,7 +102,6 @@ const _kRentedListing = OwnerListingEntity(
   bedrooms: 2,
   areaSqft: 1100,
   interestedBuyersCount: 3,
-  isBoosted: false,
   status: OwnerListingStatus.rented,
 );
 
@@ -115,7 +115,6 @@ const _kBoostedListing = OwnerListingEntity(
   bedrooms: 2,
   areaSqft: 1100,
   interestedBuyersCount: 3,
-  isBoosted: true,
   status: OwnerListingStatus.approved,
 );
 
@@ -227,7 +226,6 @@ class _FakeDashboardRepo implements OwnerDashboardRepository {
       areaSqft:
           (fields['area_sqft'] as num?)?.toDouble() ?? currentListing.areaSqft,
       interestedBuyersCount: currentListing.interestedBuyersCount,
-      isBoosted: currentListing.isBoosted,
       status: currentListing.status,
     );
     currentListing = updated;
@@ -247,12 +245,20 @@ class _FakeDashboardRepo implements OwnerDashboardRepository {
       bedrooms: currentListing.bedrooms,
       areaSqft: currentListing.areaSqft,
       interestedBuyersCount: currentListing.interestedBuyersCount,
-      isBoosted: currentListing.isBoosted,
       status: status,
     );
     currentListing = updated;
     return Right(updated);
   }
+
+  @override
+  Future<Either<Failure, OwnerListingEntity>> uploadListingMedia(
+      String listingId, String filePath) async =>
+      Right(currentListing);
+
+  @override
+  Future<Either<Failure, void>> deleteListingMedia(
+      String listingId, String mediaId) async => const Right(null);
 }
 
 class _FakeAddListingRepo implements AddListingRepository {
@@ -320,7 +326,6 @@ OwnerDashboardBloc _dashboardBloc(OwnerDashboardRepository repo) {
     getOwnerListings: GetOwnerListings(repo),
     getOwnerInterests: GetOwnerInterests(repo),
     getOwnerAnalytics: GetOwnerAnalytics(repo),
-    boostOwnerListing: BoostOwnerListing(repo),
   );
 }
 
@@ -338,6 +343,8 @@ ManageListingBloc _manageBloc(OwnerDashboardRepository repo) {
     updateOwnerListing: UpdateOwnerListing(repo),
     updateOwnerListingStatus: UpdateOwnerListingStatus(repo),
     deleteOwnerListing: DeleteOwnerListing(repo),
+    uploadOwnerListingMedia: UploadOwnerListingMedia(repo),
+    deleteOwnerListingMedia: DeleteOwnerListingMedia(repo),
   );
 }
 
@@ -561,27 +568,12 @@ void main() {
   // ── 7. Boost listing ────────────────────────────────────────────────────────
 
   group('Step 7 — Boost listing via dashboard', () {
-    blocTest<OwnerDashboardBloc, OwnerDashboardState>(
-      'OwnerDashboardBoostRequested updates listing isBoosted flag',
-      build: () => _dashboardBloc(_FakeDashboardRepo()),
-      act: (b) async {
-        b.add(const OwnerDashboardStarted());
-        await Future<void>.delayed(const Duration(milliseconds: 10));
-        b.add(const OwnerDashboardBoostRequested('l-1'));
-      },
-      verify: (b) {
-        expect(b.state.message, isNotNull);
-        expect(b.state.boostingListingIds.contains('l-1'), isFalse);
-      },
-    );
-
-    test('BoostOwnerListing usecase marks listing as boosted in repo',
+    test('BoostOwnerListing usecase calls repo boost and sets boostCalled',
         () async {
       final repo = _FakeDashboardRepo();
       final uc = BoostOwnerListing(repo);
       await uc('l-1');
       expect(repo.boostCalled, isTrue);
-      expect(repo.currentListing.isBoosted, isTrue);
     });
   });
 
@@ -799,6 +791,14 @@ class _FailingRepo implements OwnerDashboardRepository {
   @override
   Future<Either<Failure, OwnerListingEntity>> updateListingStatus(
           String _, OwnerListingStatus __) async =>
+      const Left(_kNetFail);
+  @override
+  Future<Either<Failure, OwnerListingEntity>> uploadListingMedia(
+          String _, String __) async =>
+      const Left(_kNetFail);
+  @override
+  Future<Either<Failure, void>> deleteListingMedia(
+          String _, String __) async =>
       const Left(_kNetFail);
 }
 

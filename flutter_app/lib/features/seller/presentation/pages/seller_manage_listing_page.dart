@@ -458,13 +458,13 @@ class _PhotoGrid extends StatelessWidget {
             ),
           ] else ...[
             const SizedBox(height: 20),
-            Center(
+            const Center(
               child: Column(
                 children: [
                   Icon(Icons.photo_library_outlined,
                       size: 40, color: AppColors.borderGray),
-                  const SizedBox(height: 8),
-                  const Text(
+                  SizedBox(height: 8),
+                  Text(
                     'No photos yet\nTap "Add Photos" to get started',
                     textAlign: TextAlign.center,
                     style: TextStyle(
