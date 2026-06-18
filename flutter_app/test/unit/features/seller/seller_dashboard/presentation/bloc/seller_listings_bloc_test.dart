@@ -53,7 +53,7 @@ void main() {
           predicate<SellerListingsState>(
               (s) => s.status == SellerListingsStatus.loading),
           predicate<SellerListingsState>((s) =>
-              s.status == SellerListingsStatus.loaded && s.listings.isNotEmpty),
+              s.status == SellerListingsStatus.success && s.listings.isNotEmpty),
         ],
       );
 
@@ -79,7 +79,7 @@ void main() {
         'updates selectedStatus and filteredListings',
         build: _buildBloc,
         seed: () => SellerListingsState(
-          status: SellerListingsStatus.loaded,
+          status: SellerListingsStatus.success,
           detailStatus: SellerListingDetailStatus.initial,
           mutationStatus: SellerListingMutationStatus.idle,
           listings: [getSampleSellerListing()],
@@ -100,7 +100,7 @@ void main() {
         'filteredListings returns empty when no match for selected status',
         build: _buildBloc,
         seed: () => SellerListingsState(
-          status: SellerListingsStatus.loaded,
+          status: SellerListingsStatus.success,
           detailStatus: SellerListingDetailStatus.initial,
           mutationStatus: SellerListingMutationStatus.idle,
           listings: [getSampleSellerListing()],
@@ -118,7 +118,7 @@ void main() {
         'null status clears filter and returns all listings',
         build: _buildBloc,
         seed: () => SellerListingsState(
-          status: SellerListingsStatus.loaded,
+          status: SellerListingsStatus.success,
           detailStatus: SellerListingDetailStatus.initial,
           mutationStatus: SellerListingMutationStatus.idle,
           listings: [getSampleSellerListing()],
@@ -142,7 +142,7 @@ void main() {
               (s) => s.detailStatus == SellerListingDetailStatus.loading),
           predicate<SellerListingsState>(
             (s) =>
-                s.detailStatus == SellerListingDetailStatus.loaded &&
+                s.detailStatus == SellerListingDetailStatus.success &&
                 s.selectedDetail != null,
           ),
         ],
@@ -166,16 +166,17 @@ void main() {
 
     group('SellerListingCreateRequested', () {
       const params = CreateListingParams(
-        title: 'New Listing',
+        purpose: SellerListingPurpose.sale,
+        type: SellerPropertyType.apartment,
+        area: 900,
         description: 'desc',
-        locality: 'Kondapur',
+        address: 'Kondapur, Hyderabad',
         city: 'Hyderabad',
-        state: 'Telangana',
+        locality: 'Kondapur',
+        lat: 17.4,
+        lng: 78.5,
+        bhk: 2,
         price: 3000000,
-        bedrooms: 2,
-        bathrooms: 1,
-        areaSqFt: 900,
-        propertyType: 'Apartment',
       );
 
       blocTest<SellerListingsBloc, SellerListingsState>(
@@ -214,7 +215,7 @@ void main() {
 
     group('SellerListingUpdateRequested', () {
       const params =
-          UpdateListingParams(listingId: '1', title: 'Updated Title');
+          UpdateListingParams(listingId: '1', price: 3500000);
 
       blocTest<SellerListingsBloc, SellerListingsState>(
         'emits saving → success on update',
@@ -255,7 +256,7 @@ void main() {
         'removes listing from list on delete success',
         build: _buildBloc,
         seed: () => SellerListingsState(
-          status: SellerListingsStatus.loaded,
+          status: SellerListingsStatus.success,
           detailStatus: SellerListingDetailStatus.initial,
           mutationStatus: SellerListingMutationStatus.idle,
           listings: [getSampleSellerListing()],
@@ -349,7 +350,7 @@ void main() {
         'clears message',
         build: _buildBloc,
         seed: () => const SellerListingsState(
-          status: SellerListingsStatus.loaded,
+          status: SellerListingsStatus.success,
           detailStatus: SellerListingDetailStatus.initial,
           mutationStatus: SellerListingMutationStatus.idle,
           listings: [],

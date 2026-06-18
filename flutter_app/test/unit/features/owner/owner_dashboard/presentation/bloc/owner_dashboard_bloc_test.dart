@@ -9,7 +9,6 @@ import 'package:flutter_app/features/owner/domain/entities/owner_listing_entity.
 import 'package:flutter_app/features/owner/domain/entities/owner_listing_status.dart';
 import 'package:flutter_app/features/owner/domain/entities/owner_profile.dart';
 import 'package:flutter_app/features/owner/domain/repositories/owner_dashboard_repository.dart';
-import 'package:flutter_app/features/owner/domain/usecases/boost_owner_listing.dart';
 import 'package:flutter_app/features/owner/domain/usecases/delete_owner_profile.dart';
 import 'package:flutter_app/features/owner/domain/usecases/get_owner_analytics.dart';
 import 'package:flutter_app/features/owner/domain/usecases/get_owner_interests.dart';
@@ -95,21 +94,6 @@ class _FakeGetAnalytics implements GetOwnerAnalytics {
   OwnerDashboardRepository get repository => throw UnimplementedError();
 }
 
-class _FakeBoostListing implements BoostOwnerListing {
-  Either<Failure, void>? result;
-  String? lastId;
-  _FakeBoostListing([this.result]);
-
-  @override
-  Future<Either<Failure, void>> call(String listingId) async {
-    lastId = listingId;
-    return result ?? const Right(null);
-  }
-
-  @override
-  OwnerDashboardRepository get repository => throw UnimplementedError();
-}
-
 // ─── Fixtures ────────────────────────────────────────────────────────────────
 
 OwnerProfile _profile() => OwnerProfile(
@@ -136,7 +120,6 @@ OwnerListingEntity _listing() => const OwnerListingEntity(
       bedrooms: 2,
       areaSqft: 1000,
       interestedBuyersCount: 5,
-      isBoosted: false,
       status: OwnerListingStatus.approved,
     );
 
@@ -167,7 +150,6 @@ OwnerDashboardBloc _buildBloc({
   Either<Failure, List<OwnerListingEntity>>? listings,
   Either<Failure, List<OwnerBuyerInterestEntity>>? interests,
   Either<Failure, OwnerAnalyticsEntity>? analytics,
-  Either<Failure, void>? boost,
   Either<Failure, void>? delete,
   Either<Failure, OwnerProfile>? update,
 }) {
@@ -178,7 +160,6 @@ OwnerDashboardBloc _buildBloc({
     getOwnerListings: _FakeGetListings(listings),
     getOwnerInterests: _FakeGetInterests(interests),
     getOwnerAnalytics: _FakeGetAnalytics(analytics),
-    boostOwnerListing: _FakeBoostListing(boost),
   );
 }
 
@@ -256,51 +237,6 @@ void main() {
             equals(bloc.state.listings.length));
         await bloc.close();
       });
-    });
-
-    group('OwnerDashboardBoostRequested', () {
-      blocTest<OwnerDashboardBloc, OwnerDashboardState>(
-        'emits success message on boost success',
-        build: _buildBloc,
-        act: (b) async {
-          b.add(const OwnerDashboardStarted());
-          await Future.delayed(const Duration(milliseconds: 10));
-          b.add(const OwnerDashboardBoostRequested('l1'));
-        },
-        expect: () => [
-          predicate<OwnerDashboardState>(
-              (s) => s.status == OwnerDashboardStatus.loading),
-          predicate<OwnerDashboardState>(
-              (s) => s.status == OwnerDashboardStatus.loaded),
-          predicate<OwnerDashboardState>(
-              (s) => s.boostingListingIds.contains('l1')),
-          predicate<OwnerDashboardState>(
-              (s) => s.message != null && !s.boostingListingIds.contains('l1')),
-          predicate<OwnerDashboardState>(
-              (s) => s.status == OwnerDashboardStatus.loaded),
-        ],
-      );
-
-      blocTest<OwnerDashboardBloc, OwnerDashboardState>(
-        'emits failure message on boost error',
-        build: () => _buildBloc(boost: const Left(NetworkFailure())),
-        act: (b) async {
-          b.add(const OwnerDashboardStarted());
-          await Future.delayed(const Duration(milliseconds: 10));
-          b.add(const OwnerDashboardBoostRequested('l1'));
-        },
-        expect: () => [
-          predicate<OwnerDashboardState>(
-              (s) => s.status == OwnerDashboardStatus.loading),
-          predicate<OwnerDashboardState>(
-              (s) => s.status == OwnerDashboardStatus.loaded),
-          predicate<OwnerDashboardState>(
-              (s) => s.boostingListingIds.contains('l1')),
-          predicate<OwnerDashboardState>((s) =>
-              s.status == OwnerDashboardStatus.failure &&
-              !s.boostingListingIds.contains('l1')),
-        ],
-      );
     });
 
     group('OwnerProfileUpdateRequested', () {
