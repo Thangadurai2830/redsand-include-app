@@ -13,6 +13,9 @@ import 'package:flutter_app/features/user/home/domain/usecases/get_home_data.dar
 import 'package:flutter_app/features/user/home/presentation/bloc/home_bloc.dart';
 import 'package:flutter_app/features/user/home/presentation/bloc/home_event.dart';
 import 'package:flutter_app/features/user/home/presentation/bloc/home_state.dart';
+import 'package:flutter_app/core/services/location_service.dart';
+
+final _fakeLocationService = LocationService();
 
 // ── Fakes ─────────────────────────────────────────────────────────────────────
 
@@ -131,6 +134,7 @@ HomeBloc _makeBloc({
     getReputedSellers: _FakeGetReputedSellers(),
     getBlogArticles: _FakeGetBlogArticles(),
     getInvestmentOpportunities: _FakeGetInvestmentOpportunities(),
+    locationService: _fakeLocationService,
   );
 }
 

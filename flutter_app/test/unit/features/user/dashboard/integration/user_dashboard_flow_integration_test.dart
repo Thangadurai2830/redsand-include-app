@@ -38,6 +38,9 @@ import 'package:flutter_app/features/shared/auth/domain/entities/auth_token.dart
 import 'package:flutter_app/features/shared/auth/domain/entities/user_role.dart';
 import 'package:flutter_app/features/shared/auth/domain/repositories/auth_repository.dart';
 import 'package:flutter_app/features/shared/auth/presentation/bloc/login_bloc.dart';
+import 'package:flutter_app/core/services/location_service.dart';
+
+final _fakeLocationService = LocationService();
 
 // ── Configurable fakes ────────────────────────────────────────────────────────
 // Each fake holds a mutable `result` so tests can swap behaviour mid-scenario.
@@ -296,6 +299,7 @@ HomeBloc _homeBloc({
       getReputedSellers: _FakeSellers(const Right([])),
       getBlogArticles: _FakeBlogs(const Right([])),
       getInvestmentOpportunities: _FakeInvestments(const Right([])),
+      locationService: _fakeLocationService,
     );
 
 ProfileBloc _profileBloc({
@@ -380,6 +384,7 @@ void main() {
         getReputedSellers: _FakeSellers(const Right([])),
         getBlogArticles: _FakeBlogs(const Right([])),
         getInvestmentOpportunities: _FakeInvestments(const Right([])),
+        locationService: _fakeLocationService,
       );
 
       // Phase 1: initial rent load using rent listings
@@ -438,6 +443,7 @@ void main() {
         getReputedSellers: _FakeSellers(const Right([])),
         getBlogArticles: _FakeBlogs(const Right([])),
         getInvestmentOpportunities: _FakeInvestments(const Right([])),
+        locationService: _fakeLocationService,
       );
 
       // Step 1: load dashboard
@@ -919,6 +925,7 @@ void main() {
         getReputedSellers: _FakeSellers(const Right([])),
         getBlogArticles: _FakeBlogs(const Right([])),
         getInvestmentOpportunities: _FakeInvestments(const Right([])),
+        locationService: _fakeLocationService,
       );
 
       // First load — fails
