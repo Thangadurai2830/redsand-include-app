@@ -60,16 +60,15 @@ void main() {
   // ── CreateSellerListing ───────────────────────────────────────────────────
   group('CreateSellerListing', () {
     const params = CreateListingParams(
-      title: 'New',
+      purpose: SellerListingPurpose.sale,
+      type: SellerPropertyType.apartment,
+      area: 800,
       description: '',
-      locality: 'L',
+      address: '123 Test St',
       city: 'C',
-      state: 'S',
-      price: 100,
-      bedrooms: 2,
-      bathrooms: 1,
-      areaSqFt: 800,
-      propertyType: 'Apartment',
+      locality: 'L',
+      lat: 17.4,
+      lng: 78.5,
     );
 
     test('returns listing detail from repository', () async {
@@ -104,7 +103,7 @@ void main() {
   // ── UpdateSellerListing ───────────────────────────────────────────────────
   group('UpdateSellerListing', () {
     test('returns updated detail from repository', () async {
-      const params = UpdateListingParams(listingId: '1', title: 'Updated');
+      const params = UpdateListingParams(listingId: '1');
       final result = await UpdateSellerListing(repo)(params);
       expect(result.isRight(), isTrue);
     });
@@ -248,47 +247,45 @@ void main() {
   group('CreateListingParams.toJson', () {
     test('serialises all fields correctly', () {
       const p = CreateListingParams(
-        title: 'T',
+        purpose: SellerListingPurpose.sale,
+        type: SellerPropertyType.apartment,
+        area: 1200,
         description: 'D',
-        locality: 'L',
+        address: '123 Test St',
         city: 'C',
-        state: 'S',
+        locality: 'L',
+        lat: 17.4,
+        lng: 78.5,
         price: 500000,
-        bedrooms: 3,
-        bathrooms: 2,
-        areaSqFt: 1200,
-        propertyType: 'Villa',
+        bhk: 3,
       );
       final json = p.toJson();
-      expect(json['title'], 'T');
-      expect(json['price'], 500000.0);
-      expect(json['bedrooms'], 3);
-      expect(json['property_type'], 'Villa');
-      expect(json['area_sq_ft'], 1200.0);
+      expect(json['purpose'], 'SALE');
+      expect(json['type'], 'APARTMENT');
+      expect(json['area'], 1200.0);
+      expect(json['bhk'], 3);
     });
   });
 
   // ── UpdateListingParams.toJson ────────────────────────────────────────────
   group('UpdateListingParams.toJson', () {
     test('only includes non-null fields', () {
-      const p = UpdateListingParams(listingId: '1', title: 'Updated');
+      const p = UpdateListingParams(listingId: '1', price: 200000);
       final json = p.toJson();
-      expect(json.containsKey('title'), isTrue);
-      expect(json.containsKey('price'), isFalse);
-      expect(json.containsKey('bedrooms'), isFalse);
+      expect(json.containsKey('price'), isTrue);
+      expect(json.containsKey('area'), isFalse);
+      expect(json.containsKey('bhk'), isFalse);
     });
 
     test('includes all provided optional fields', () {
       const p = UpdateListingParams(
         listingId: '1',
-        title: 'T',
         price: 200000,
-        bedrooms: 2,
+        bhk: 2,
       );
       final json = p.toJson();
-      expect(json['title'], 'T');
       expect(json['price'], 200000.0);
-      expect(json['bedrooms'], 2);
+      expect(json['bhk'], 2);
     });
   });
 

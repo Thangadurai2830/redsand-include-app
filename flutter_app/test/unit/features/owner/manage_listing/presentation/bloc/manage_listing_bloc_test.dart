@@ -6,8 +6,10 @@ import 'package:flutter_app/features/owner/domain/entities/owner_listing_entity.
 import 'package:flutter_app/features/owner/domain/entities/owner_listing_status.dart';
 import 'package:flutter_app/features/owner/domain/repositories/owner_dashboard_repository.dart';
 import 'package:flutter_app/features/owner/domain/usecases/delete_owner_listing.dart';
+import 'package:flutter_app/features/owner/domain/usecases/delete_owner_listing_media.dart';
 import 'package:flutter_app/features/owner/domain/usecases/update_owner_listing.dart';
 import 'package:flutter_app/features/owner/domain/usecases/update_owner_listing_status.dart';
+import 'package:flutter_app/features/owner/domain/usecases/upload_owner_listing_media.dart';
 import 'package:flutter_app/features/owner/presentation/bloc/manage_listing_bloc.dart';
 
 class _FakeUpdate implements UpdateOwnerListing {
@@ -48,6 +50,26 @@ class _FakeDelete implements DeleteOwnerListing {
   OwnerDashboardRepository get repository => throw UnimplementedError();
 }
 
+class _FakeUploadMedia implements UploadOwnerListingMedia {
+  @override
+  Future<Either<Failure, OwnerListingEntity>> call(
+          UploadOwnerListingMediaParams params) async =>
+      Right(_listing());
+
+  @override
+  OwnerDashboardRepository get repository => throw UnimplementedError();
+}
+
+class _FakeDeleteMedia implements DeleteOwnerListingMedia {
+  @override
+  Future<Either<Failure, void>> call(
+          DeleteOwnerListingMediaParams params) async =>
+      const Right(null);
+
+  @override
+  OwnerDashboardRepository get repository => throw UnimplementedError();
+}
+
 OwnerListingEntity _listing(
         {OwnerListingStatus status = OwnerListingStatus.approved}) =>
     OwnerListingEntity(
@@ -60,7 +82,6 @@ OwnerListingEntity _listing(
       bedrooms: 2,
       areaSqft: 1000,
       interestedBuyersCount: 0,
-      isBoosted: false,
       status: status,
     );
 
@@ -74,6 +95,8 @@ ManageListingBloc _buildBloc({
     updateOwnerListing: _FakeUpdate(update),
     updateOwnerListingStatus: _FakeUpdateStatus(updateStatus),
     deleteOwnerListing: _FakeDelete(delete),
+    uploadOwnerListingMedia: _FakeUploadMedia(),
+    deleteOwnerListingMedia: _FakeDeleteMedia(),
   );
 }
 
