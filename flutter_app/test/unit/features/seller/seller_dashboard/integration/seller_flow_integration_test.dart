@@ -121,7 +121,7 @@ void main() {
         predicate<SellerListingsState>(
             (s) => s.status == SellerListingsStatus.loading),
         predicate<SellerListingsState>((s) =>
-            s.status == SellerListingsStatus.loaded &&
+            s.status == SellerListingsStatus.success &&
             s.listings.isNotEmpty &&
             s.listings.first.id == '1'),
       ],
@@ -178,16 +178,17 @@ void main() {
 
   group('Step 3 — Create a new listing', () {
     const createParams = CreateListingParams(
-      title: 'New 2BHK',
+      purpose: SellerListingPurpose.sale,
+      type: SellerPropertyType.apartment,
+      area: 1100,
       description: 'Spacious 2BHK in Kondapur',
-      locality: 'Kondapur',
+      address: 'Kondapur, Hyderabad',
       city: 'Hyderabad',
-      state: 'Telangana',
+      locality: 'Kondapur',
+      lat: 17.4,
+      lng: 78.5,
+      bhk: 2,
       price: 3500000,
-      bedrooms: 2,
-      bathrooms: 2,
-      areaSqFt: 1100,
-      propertyType: 'Apartment',
     );
 
     blocTest<SellerListingsBloc, SellerListingsState>(
@@ -210,9 +211,9 @@ void main() {
       final result = await CreateSellerListing(repo)(createParams);
       expect(result.isRight(), isTrue);
       final json = createParams.toJson();
-      expect(json['title'], 'New 2BHK');
-      expect(json['bedrooms'], 2);
-      expect(json['property_type'], 'Apartment');
+      expect(json['purpose'], 'SALE');
+      expect(json['bhk'], 2);
+      expect(json['type'], 'APARTMENT');
     });
   });
 
@@ -227,7 +228,7 @@ void main() {
         predicate<SellerListingsState>(
             (s) => s.detailStatus == SellerListingDetailStatus.loading),
         predicate<SellerListingsState>((s) =>
-            s.detailStatus == SellerListingDetailStatus.loaded &&
+            s.detailStatus == SellerListingDetailStatus.success &&
             s.selectedDetail != null &&
             s.selectedDetail!.id == '1' &&
             s.selectedDetail!.media.isNotEmpty),
@@ -253,7 +254,7 @@ void main() {
       'SellerListingUpdateRequested emits saving → success with message',
       build: () => _listingsBloc(FakeSellerDashboardRepository()),
       act: (b) => b.add(const SellerListingUpdateRequested(
-          UpdateListingParams(listingId: '1', title: 'Renovated 3BHK'))),
+          UpdateListingParams(listingId: '1', price: 3500000))),
       expect: () => [
         predicate<SellerListingsState>(
             (s) => s.mutationStatus == SellerListingMutationStatus.saving),
@@ -327,7 +328,7 @@ void main() {
       'SellerListingDeleteRequested removes listing from state',
       build: () => _listingsBloc(FakeSellerDashboardRepository()),
       seed: () => SellerListingsState(
-        status: SellerListingsStatus.loaded,
+        status: SellerListingsStatus.success,
         detailStatus: SellerListingDetailStatus.initial,
         mutationStatus: SellerListingMutationStatus.idle,
         listings: [getSampleSellerListing()],
@@ -483,16 +484,15 @@ void main() {
       build: () => _listingsBloc(FakeSellerDashboardRepository()
         ..failureToThrow = const NetworkFailure()),
       act: (b) => b.add(const SellerListingCreateRequested(CreateListingParams(
-        title: 'T',
+        purpose: SellerListingPurpose.sale,
+        type: SellerPropertyType.apartment,
+        area: 500,
         description: '',
-        locality: 'L',
+        address: 'Test',
         city: 'C',
-        state: 'S',
-        price: 1,
-        bedrooms: 1,
-        bathrooms: 1,
-        areaSqFt: 500,
-        propertyType: 'Apartment',
+        locality: 'L',
+        lat: 17.0,
+        lng: 78.0,
       ))),
       verify: (b) {
         expect(b.state.mutationStatus, SellerListingMutationStatus.idle);
@@ -560,7 +560,7 @@ void main() {
       'SellerListingsMessageCleared nulls message',
       build: () => _listingsBloc(FakeSellerDashboardRepository()),
       seed: () => const SellerListingsState(
-        status: SellerListingsStatus.loaded,
+        status: SellerListingsStatus.success,
         detailStatus: SellerListingDetailStatus.initial,
         mutationStatus: SellerListingMutationStatus.idle,
         listings: [],
@@ -596,7 +596,7 @@ void main() {
       act: (b) => b.add(const SellerListingsRefreshed()),
       expect: () => [
         predicate<SellerListingsState>(
-            (s) => s.status == SellerListingsStatus.loaded),
+            (s) => s.status == SellerListingsStatus.success),
       ],
     );
 

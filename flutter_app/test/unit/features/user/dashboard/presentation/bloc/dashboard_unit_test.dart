@@ -37,6 +37,9 @@ import 'package:flutter_app/features/shared/auth/domain/entities/auth_token.dart
 import 'package:flutter_app/features/shared/auth/domain/entities/user_role.dart';
 import 'package:flutter_app/features/shared/auth/domain/repositories/auth_repository.dart';
 import 'package:flutter_app/features/shared/auth/presentation/bloc/login_bloc.dart';
+import 'package:flutter_app/core/services/location_service.dart';
+
+final _fakeLocationService = LocationService();
 
 // ── Fakes ─────────────────────────────────────────────────────────────────────
 
@@ -263,6 +266,7 @@ HomeBloc _makeHomeBloc({
       getBlogArticles: _FakeGetBlogArticles(blogs ?? const Right([])),
       getInvestmentOpportunities:
           _FakeGetInvestmentOpportunities(investments ?? const Right([])),
+      locationService: _fakeLocationService,
     );
 
 ProfileBloc _makeProfileBloc({
@@ -551,6 +555,7 @@ void main() {
         getBlogArticles: _FakeGetBlogArticles(const Right([])),
         getInvestmentOpportunities:
             _FakeGetInvestmentOpportunities(const Right([])),
+        locationService: _fakeLocationService,
       );
 
       bloc.add(const LoadHomeData());
@@ -565,6 +570,7 @@ void main() {
         getBlogArticles: _FakeGetBlogArticles(const Right([])),
         getInvestmentOpportunities:
             _FakeGetInvestmentOpportunities(const Right([])),
+        locationService: _fakeLocationService,
       );
       failBloc.emit(HomeLoaded(
         featuredListings: initial,
