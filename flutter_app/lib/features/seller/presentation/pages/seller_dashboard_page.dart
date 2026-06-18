@@ -196,10 +196,10 @@ class _SellerDashboardViewState extends State<_SellerDashboardView>
                             ),
                           ),
                         // Analytics Overview
-                        SliverToBoxAdapter(
+                        const SliverToBoxAdapter(
                           child: Padding(
                             padding:
-                                const EdgeInsets.fromLTRB(20, 28, 20, 14),
+                                EdgeInsets.fromLTRB(20, 28, 20, 14),
                             child: _SectionTitle(
                               title: 'Analytics Overview',
                               subtitle:

@@ -115,9 +115,7 @@ class _BoostListingHubPageState extends State<BoostListingHubPage> {
               children: [
                 _BoostHero(
                   totalListings: widget.listings.length,
-                  boostedCount: widget.listings
-                      .where((listing) => listing.isBoosted)
-                      .length,
+                  boostedCount: 0,
                   activeCount: widget.listings
                       .where((listing) => listing.status.isActive)
                       .length,
@@ -366,9 +364,6 @@ class _ListingChoiceCard extends StatelessWidget {
                     runSpacing: 8,
                     children: [
                       _Badge(label: listing.status.label, color: statusColor),
-                      if (listing.isBoosted)
-                        const _Badge(
-                            label: 'Boosted', color: AppColors.mainPurple),
                       _Badge(
                         label: '₹${listing.price.toStringAsFixed(0)}',
                         color: AppColors.deepRoyalPurple,
