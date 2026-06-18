@@ -107,6 +107,16 @@ class _FakeRepo implements OwnerDashboardRepository {
         UpdateOwnerListingStatusParams(listingId: listingId, status: status);
     return listingResult;
   }
+
+  @override
+  Future<Either<Failure, OwnerListingEntity>> uploadListingMedia(
+      String listingId, String filePath) async =>
+      listingResult;
+
+  @override
+  Future<Either<Failure, void>> deleteListingMedia(
+      String listingId, String mediaId) async =>
+      voidResult;
 }
 
 // ─── Fixtures ────────────────────────────────────────────────────────────────
@@ -135,7 +145,6 @@ OwnerListingEntity _listing() => const OwnerListingEntity(
       bedrooms: 2,
       areaSqft: 1000,
       interestedBuyersCount: 0,
-      isBoosted: false,
       status: OwnerListingStatus.approved,
     );
 

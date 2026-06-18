@@ -70,16 +70,15 @@ void main() {
   // ── createListing ─────────────────────────────────────────────────────────
   group('createListing', () {
     const params = CreateListingParams(
-      title: 'New',
+      purpose: SellerListingPurpose.sale,
+      type: SellerPropertyType.apartment,
+      area: 800,
       description: '',
-      locality: 'L',
+      address: '123 Test St',
       city: 'C',
-      state: 'S',
-      price: 100,
-      bedrooms: 2,
-      bathrooms: 1,
-      areaSqFt: 800,
-      propertyType: 'Apartment',
+      locality: 'L',
+      lat: 17.4,
+      lng: 78.5,
     );
 
     test('returns Right(detail) on success', () async {
@@ -116,7 +115,7 @@ void main() {
 
   // ── updateListing ─────────────────────────────────────────────────────────
   group('updateListing', () {
-    const params = UpdateListingParams(listingId: '1', title: 'Updated');
+    const params = UpdateListingParams(listingId: '1');
 
     test('returns Right(detail) on success', () async {
       when(() => mock.updateListing(params))
