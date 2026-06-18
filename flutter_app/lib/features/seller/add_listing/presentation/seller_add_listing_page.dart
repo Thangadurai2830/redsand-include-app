@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../owner/add_listing/data/datasources/add_listing_remote_data_source.dart';
 import '../../../owner/add_listing/data/repositories/add_listing_repository_impl.dart';
 import '../../../owner/add_listing/domain/usecases/create_listing.dart';
 import '../../../owner/add_listing/domain/usecases/generate_ai_content.dart';

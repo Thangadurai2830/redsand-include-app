@@ -99,6 +99,20 @@ class _FakeDatasource implements OwnerDashboardRemoteDataSource {
     if (throwDio) throw const NetworkFailure();
     if (throwGeneric) throw Exception('unexpected');
   }
+
+  @override
+  Future<OwnerListingModel> uploadListingMedia(
+      String listingId, String filePath) async {
+    if (throwDio) throw const NetworkFailure();
+    if (throwGeneric) throw Exception('unexpected');
+    return listingResult!;
+  }
+
+  @override
+  Future<void> deleteListingMedia(String listingId, String mediaId) async {
+    if (throwDio) throw const NetworkFailure();
+    if (throwGeneric) throw Exception('unexpected');
+  }
 }
 
 // ─── Fixtures ────────────────────────────────────────────────────────────────
