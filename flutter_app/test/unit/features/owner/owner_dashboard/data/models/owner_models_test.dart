@@ -36,7 +36,6 @@ void main() {
       expect(model.bedrooms, 2);
       expect(model.areaSqft, 1100.0);
       expect(model.interestedBuyersCount, 4);
-      expect(model.isBoosted, isTrue);
       expect(model.status, OwnerListingStatus.approved);
       expect(model.updatedAt, isNotNull);
     });
@@ -89,7 +88,6 @@ void main() {
       expect(model.price, 0.0);
       expect(model.bedrooms, 0);
       expect(model.interestedBuyersCount, 0);
-      expect(model.isBoosted, isFalse);
       expect(model.status, OwnerListingStatus.pending);
       expect(model.updatedAt, isNull);
     });

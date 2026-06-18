@@ -30,7 +30,6 @@ class _TestableUploadService extends UploadService {
     final endpoint = switch (type) {
       UploadType.image => '/api/upload/image',
       UploadType.video => '/api/upload/video',
-      UploadType.document => '/api/upload/document',
     };
 
     final response = await dio.post<dynamic>(endpoint, data: FormData());
@@ -101,17 +100,6 @@ void main() {
       expect(path, '/api/upload/video');
     });
 
-    test('posts to /api/upload/document for UploadType.document', () async {
-      stubPost({'url': '', 'message': ''});
-
-      await svc.upload(File('doc.pdf'), UploadType.document);
-
-      final path = verify(() =>
-              mockDio.post<dynamic>(captureAny(), data: any(named: 'data')))
-          .captured
-          .first;
-      expect(path, '/api/upload/document');
-    });
   });
 
   // ── Response parsing ──────────────────────────────────────────────────────────
@@ -202,31 +190,19 @@ void main() {
       expect(path, '/api/upload/video');
     });
 
-    test('uploadDocument routes to /api/upload/document', () async {
-      stubPost({'url': '', 'message': ''});
-
-      await svc.uploadDocument(File('doc.pdf'));
-
-      final path = verify(() =>
-              mockDio.post<dynamic>(captureAny(), data: any(named: 'data')))
-          .captured
-          .first;
-      expect(path, '/api/upload/document');
-    });
   });
 
   // ── UploadType enum ───────────────────────────────────────────────────────────
 
   group('UploadType enum', () {
-    test('has exactly three values', () {
-      expect(UploadType.values.length, 3);
+    test('has exactly two values', () {
+      expect(UploadType.values.length, 2);
     });
 
-    test('contains image, video, document', () {
+    test('contains image and video', () {
       expect(UploadType.values, containsAll([
         UploadType.image,
         UploadType.video,
-        UploadType.document,
       ]));
     });
   });
