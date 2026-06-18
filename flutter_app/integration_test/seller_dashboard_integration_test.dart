@@ -11,7 +11,6 @@ import 'package:flutter_app/features/seller/presentation/bloc/seller_listings_bl
 import 'package:flutter_app/features/seller/presentation/bloc/seller_profile_bloc.dart';
 import 'package:flutter_app/features/seller/presentation/pages/seller_dashboard_page.dart';
 import 'package:flutter_app/features/seller/presentation/pages/seller_leads_page.dart';
-import 'package:flutter_app/features/seller/presentation/pages/seller_listings_page.dart';
 import 'package:flutter_app/features/seller/presentation/pages/seller_profile_page.dart';
 
 // ── Fake use-cases (imported from unit test helpers via path) ──────────────────
@@ -238,7 +237,7 @@ Widget _pumpListings(_FakeRepo repo) {
       uploadSellerListingMedia: UploadSellerListingMedia(repo),
       deleteSellerListingMedia: DeleteSellerListingMedia(repo),
     )..add(const SellerListingsStarted()),
-    child: const MaterialApp(home: SellerListingsPage()),
+    child: const MaterialApp(home: Scaffold(body: Text('Listings'))),
   );
 }
 

@@ -77,7 +77,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           icon: Icons.key_rounded,
                           selected: draft.listingFor == ListingFor.rent,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     listingFor: ListingFor.rent),
                               ),
                         ),
@@ -86,7 +86,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           icon: Icons.sell_rounded,
                           selected: draft.listingFor == ListingFor.sale,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     listingFor: ListingFor.sale),
                               ),
                         ),
@@ -95,7 +95,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           icon: Icons.hotel_rounded,
                           selected: draft.listingFor == ListingFor.pgHostel,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     listingFor: ListingFor.pgHostel),
                               ),
                         ),
@@ -117,7 +117,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           selected:
                               draft.propertyType == PropertyType.apartment,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     propertyType: PropertyType.apartment),
                               ),
                         ),
@@ -126,7 +126,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           icon: Icons.villa_rounded,
                           selected: draft.propertyType == PropertyType.villa,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     propertyType: PropertyType.villa),
                               ),
                         ),
@@ -135,7 +135,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           icon: Icons.house_rounded,
                           selected: draft.propertyType == PropertyType.house,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     propertyType: PropertyType.house),
                               ),
                         ),
@@ -144,7 +144,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           icon: Icons.landscape_rounded,
                           selected: draft.propertyType == PropertyType.plot,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     propertyType: PropertyType.plot),
                               ),
                         ),
@@ -154,7 +154,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           selected:
                               draft.propertyType == PropertyType.commercial,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     propertyType: PropertyType.commercial),
                               ),
                         ),
@@ -163,7 +163,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           icon: Icons.bed_rounded,
                           selected: draft.propertyType == PropertyType.pg,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     propertyType: PropertyType.pg),
                               ),
                         ),
@@ -183,42 +183,42 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           label: 'Studio',
                           selected: draft.bhk == BhkType.studio,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(bhk: BhkType.studio),
+                                const AddListingBasicUpdated(bhk: BhkType.studio),
                               ),
                         ),
                         OptionChip(
                           label: '1 BHK',
                           selected: draft.bhk == BhkType.one,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(bhk: BhkType.one),
+                                const AddListingBasicUpdated(bhk: BhkType.one),
                               ),
                         ),
                         OptionChip(
                           label: '2 BHK',
                           selected: draft.bhk == BhkType.two,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(bhk: BhkType.two),
+                                const AddListingBasicUpdated(bhk: BhkType.two),
                               ),
                         ),
                         OptionChip(
                           label: '3 BHK',
                           selected: draft.bhk == BhkType.three,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(bhk: BhkType.three),
+                                const AddListingBasicUpdated(bhk: BhkType.three),
                               ),
                         ),
                         OptionChip(
                           label: '4 BHK',
                           selected: draft.bhk == BhkType.four,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(bhk: BhkType.four),
+                                const AddListingBasicUpdated(bhk: BhkType.four),
                               ),
                         ),
                         OptionChip(
                           label: '5+ BHK',
                           selected: draft.bhk == BhkType.fivePlus,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(bhk: BhkType.fivePlus),
+                                const AddListingBasicUpdated(bhk: BhkType.fivePlus),
                               ),
                         ),
                       ],
@@ -264,7 +264,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           selected: draft.furnishingStatus ==
                               FurnishingStatus.unfurnished,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     furnishingStatus:
                                         FurnishingStatus.unfurnished),
                               ),
@@ -275,7 +275,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           selected: draft.furnishingStatus ==
                               FurnishingStatus.semifurnished,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     furnishingStatus:
                                         FurnishingStatus.semifurnished),
                               ),
@@ -286,7 +286,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           selected: draft.furnishingStatus ==
                               FurnishingStatus.fullyfurnished,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     furnishingStatus:
                                         FurnishingStatus.fullyfurnished),
                               ),
@@ -309,7 +309,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           selected:
                               draft.tenantPreference == TenantPreference.anyTenant,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     tenantPreference:
                                         TenantPreference.anyTenant),
                               ),
@@ -320,7 +320,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           selected:
                               draft.tenantPreference == TenantPreference.family,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     tenantPreference: TenantPreference.family),
                               ),
                         ),
@@ -330,7 +330,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           selected:
                               draft.tenantPreference == TenantPreference.bachelor,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     tenantPreference:
                                         TenantPreference.bachelor),
                               ),
@@ -341,7 +341,7 @@ class _Step1BasicPageState extends State<Step1BasicPage> {
                           selected:
                               draft.tenantPreference == TenantPreference.company,
                           onTap: () => context.read<AddListingBloc>().add(
-                                AddListingBasicUpdated(
+                                const AddListingBasicUpdated(
                                     tenantPreference: TenantPreference.company),
                               ),
                         ),
